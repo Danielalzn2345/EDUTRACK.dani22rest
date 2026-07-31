@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Nuevo estudiante</title>
+</head>
+
+<body>
+
+<h1>Registrar estudiante</h1>
+
+<form th:action="@{/guardar}" th:object="${estudiante}" method="post">
+
+    <label>Documento:</label>
+    <input type="text" th:field="*{documento}">
+    <br><br>
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}">
+    <br><br>
+
+    <label>Apellido:</label>
+    <input type="text" th:field="*{apellido}">
+    <br><br>
+
+    <label>Correo:</label>
+    <input type="email" th:field="*{correo}">
+    <br><br>
+
+    <label>Telefono:</label>
+    <input type="text" th:field="*{telefono}">
+    <br><br>
+
+    <button type="submit">
+        Guardar estudiante
+    </button>
+
+</form>
+
+<br>
+
+<a href="/">Volver</a>
+
+</body>
+
+</html>
