@@ -2,44 +2,78 @@ package com.EduTrackAppWEB.demo.controller;
 
 import com.EduTrackAppWEB.demo.model.Estudiante;
 import com.EduTrackAppWEB.demo.service.EstudianteService;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.util.List;
 import java.util.Optional;
 
 /**
- * Controlador del módulo de estudiantes.
+ * Controlador encargado de gestionar las operaciones
+ * relacionadas con los estudiantes.
  */
-@RestController
+@Controller
 @RequestMapping("/estudiantes")
 public class EstudianteController {
 
     @Autowired
     private EstudianteService service;
 
-    // Listar estudiantes
+
+    // Mostrar lista de estudiantes
     @GetMapping
-    public List<Estudiante> listar() {
-        return service.listar();
+    public String listar(Model model) {
+
+        List<Estudiante> estudiantes = service.listar();
+
+        model.addAttribute("estudiantes", estudiantes);
+
+        return "listaEstudiantes";
     }
+
+
+    // Abrir formulario para registrar estudiante
+    @GetMapping("/nuevo")
+    public String nuevoEstudiante() {
+
+        return "nuevo-estudiante";
+    }
+
 
     // Guardar estudiante
-    @PostMapping
-    public Estudiante guardar(@RequestBody Estudiante estudiante) {
-        return service.guardar(estudiante);
+    @PostMapping("/guardar")
+    public String guardar(@ModelAttribute Estudiante estudiante) {
+
+        service.guardar(estudiante);
+
+        return "redirect:/estudiantes";
     }
 
+
     // Buscar estudiante por ID
-    @GetMapping("/{id}")
+    @GetMapping("/buscar/{id}")
+    @ResponseBody
     public Optional<Estudiante> buscar(@PathVariable Long id) {
+
         return service.buscarPorId(id);
     }
 
+
     // Eliminar estudiante
-    @DeleteMapping("/{id}")
+    @GetMapping("/eliminar/{id}")
     public String eliminar(@PathVariable Long id) {
+
         service.eliminar(id);
-        return "Estudiante eliminado correctamente.";
+
+        return "redirect:/estudiantes";
     }
+
 }

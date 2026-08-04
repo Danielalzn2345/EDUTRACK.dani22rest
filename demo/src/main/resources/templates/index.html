@@ -51,6 +51,16 @@
             background:#0d47a1;
         }
 
+        .eliminar{
+            color:red;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .eliminar:hover{
+            text-decoration:underline;
+        }
+
     </style>
 
 </head>
@@ -61,12 +71,12 @@
 
 <h2 align="center">Lista de Estudiantes</h2>
 
-
+<!-- Botón para registrar un nuevo estudiante -->
 <a class="boton" href="/nuevo">
     Nuevo estudiante
 </a>
 
-
+<!-- Tabla principal de estudiantes registrados -->
 <table>
 
     <tr>
@@ -76,9 +86,10 @@
         <th>Apellido</th>
         <th>Correo</th>
         <th>Teléfono</th>
+        <th>Acciones</th>
     </tr>
 
-
+    <!-- Recorrer y mostrar todos los estudiantes -->
     <tr th:each="e : ${estudiantes}">
 
         <td th:text="${e.id}"></td>
@@ -88,11 +99,17 @@
         <td th:text="${e.correo}"></td>
         <td th:text="${e.telefono}"></td>
 
+        <!-- Botón eliminar -->
+        <td>
+            <a class="eliminar"
+               th:href="@{/estudiantes/eliminar/{id}(id=${e.id})}">
+                Eliminar
+            </a>
+        </td>
+
     </tr>
 
-
 </table>
-
 
 </body>
 
