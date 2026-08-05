@@ -44,4 +44,18 @@ public class HomeController {
         return "redirect:/";
     }
 
+    // Mostrar página de inicio de sesión
+    @GetMapping("/login")
+    public String login() {
+
+        return "login";
+    }
+
+    // Mostrar página de registro
+    @GetMapping("/registro")
+    public String registro() {
+
+        return "registro";
+    }
+
 }

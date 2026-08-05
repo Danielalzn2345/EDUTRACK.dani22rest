@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión - EduTrack</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .contenedor {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>EduTrack</h1>
+    <h2>Inicio de sesión</h2>
+
+    <form th:action="@{/usuario/login}" method="post">
+
+        <input type="text"
+               name="usuario"
+               placeholder="Usuario">
+
+        <br>
+
+        <input type="password"
+               name="Contraseña"
+               placeholder="Contraseña">
+
+        <br>
+
+        <button type="submit">
+            Ingresar
+        </button>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/usuario/registro}">
+        Crear cuenta
+    </a>
+
+</div>
+
+</body>
+</html>
