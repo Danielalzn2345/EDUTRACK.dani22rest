@@ -37,4 +37,19 @@ public class EstudianteService {
         repository.deleteById(id);
     }
 
+    // Actualizar los datos de un estudiante
+    public Optional<Estudiante> actualizar(Long id, Estudiante datos) {
+
+        return repository.findById(id).map(estudiante -> {
+
+            estudiante.setDocumento(datos.getDocumento());
+            estudiante.setNombre(datos.getNombre());
+            estudiante.setApellido(datos.getApellido());
+            estudiante.setCorreo(datos.getCorreo());
+            estudiante.setTelefono(datos.getTelefono());
+
+            return repository.save(estudiante);
+        });
+    }
+
 }
