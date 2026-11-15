@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar estudiante - EduTrack</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1565c0;
+            margin-bottom: 30px;
+        }
+
+        .contenedor {
+            width: 420px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(0,0,0,.15);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #1565c0;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0d47a1;
+        }
+
+        .volver {
+            display: block;
+            width: 120px;
+            text-align: center;
+            margin: 20px auto 0;
+            text-decoration: none;
+            color: #1565c0;
+            font-weight: bold;
+        }
+
+        .volver:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Registrar estudiante</h1>
+
+<div class="contenedor">
+
+    <form th:action="@{/estudiantes/guardar}"
+          th:object="${estudiante}"
+          method="post">
+
+        <label>Documento</label>
+        <input type="text" th:field="*{documento}" required>
+
+        <label>Nombre</label>
+        <input type="text" th:field="*{nombre}" required>
+
+        <label>Apellido</label>
+        <input type="text" th:field="*{apellido}" required>
+
+        <label>Correo</label>
+        <input type="email" th:field="*{correo}" required>
+
+        <label>Teléfono</label>
+        <input type="text" th:field="*{telefono}" required>
+
+        <button type="submit">
+            Guardar estudiante
+        </button>
+
+    </form>
+
+    <a th:href="@{/estudiantes}" class="volver">
+        ← Volver a estudiantes
+    </a>
+
+</div>
+
+</body>
+</html>

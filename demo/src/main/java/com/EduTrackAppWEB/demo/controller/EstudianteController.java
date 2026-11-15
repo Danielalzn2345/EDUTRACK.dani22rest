@@ -1,3 +1,4 @@
+
 package com.EduTrackAppWEB.demo.controller;
 
 import com.EduTrackAppWEB.demo.model.Estudiante;
@@ -27,7 +28,6 @@ public class EstudianteController {
     @Autowired
     private EstudianteService service;
 
-
     // Mostrar lista de estudiantes
     @GetMapping
     public String listar(Model model) {
@@ -39,14 +39,14 @@ public class EstudianteController {
         return "listaEstudiantes";
     }
 
-
     // Abrir formulario para registrar estudiante
     @GetMapping("/nuevo")
-    public String nuevoEstudiante() {
+    public String nuevoEstudiante(Model model) {
+
+        model.addAttribute("estudiante", new Estudiante());
 
         return "nuevo-estudiante";
     }
-
 
     // Guardar estudiante
     @PostMapping("/guardar")
@@ -57,7 +57,6 @@ public class EstudianteController {
         return "redirect:/estudiantes";
     }
 
-
     // Buscar estudiante por ID
     @GetMapping("/buscar/{id}")
     @ResponseBody
@@ -65,7 +64,6 @@ public class EstudianteController {
 
         return service.buscarPorId(id);
     }
-
 
     // Eliminar estudiante
     @GetMapping("/eliminar/{id}")
@@ -75,5 +73,4 @@ public class EstudianteController {
 
         return "redirect:/estudiantes";
     }
-
 }
