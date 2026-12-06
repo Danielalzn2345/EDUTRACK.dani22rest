@@ -1,9 +1,11 @@
 
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>Estudiantes - EduTrack</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -24,6 +26,7 @@
             padding: 25px;
             border-radius: 10px;
             box-shadow: 0 2px 10px #ddd;
+            overflow-x: auto;
         }
 
         .nuevo {
@@ -56,12 +59,27 @@
             background: #f2f2f2;
         }
 
-        .eliminar {
-            color: white;
-            background: #d32f2f;
+        button {
+            border: none;
             padding: 7px 10px;
             border-radius: 5px;
-            text-decoration: none;
+            color: white;
+            cursor: pointer;
+            margin: 2px;
+        }
+
+        .editar {
+            background: #1976D2;
+        }
+
+        .eliminar {
+            background: #d32f2f;
+        }
+
+        #mensaje {
+            margin: 15px 0;
+            text-align: center;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -76,6 +94,8 @@
         + Nuevo estudiante
     </a>
 
+    <p id="mensaje">Cargando estudiantes...</p>
+
     <table>
         <thead>
         <tr>
@@ -89,30 +109,174 @@
         </tr>
         </thead>
 
-        <tbody>
-        <tr th:each="estudiante : ${estudiantes}">
-            <td th:text="${estudiante.id}"></td>
-            <td th:text="${estudiante.documento}"></td>
-            <td th:text="${estudiante.nombre}"></td>
-            <td th:text="${estudiante.apellido}"></td>
-            <td th:text="${estudiante.correo}"></td>
-            <td th:text="${estudiante.telefono}"></td>
-            <td>
-                <a th:href="@{/estudiantes/eliminar/{id}(id=${estudiante.id})}"
-                   class="eliminar"
-                   onclick="return confirm('¿Deseas eliminar este estudiante?')">
-                    Eliminar
-                </a>
-            </td>
-        </tr>
-
-        <tr th:if="${#lists.isEmpty(estudiantes)}">
-            <td colspan="7">No hay estudiantes registrados.</td>
-        </tr>
+        <tbody id="tablaEstudiantes">
         </tbody>
     </table>
 
 </div>
+
+<script>
+
+    const API = "/api/estudiantes";
+
+    const tabla = document.getElementById("tablaEstudiantes");
+    const mensaje = document.getElementById("mensaje");
+
+    // Consultar estudiantes mediante GET
+    async function cargarEstudiantes() {
+
+        try {
+
+            const respuesta = await fetch(API);
+
+            if (!respuesta.ok) {
+                throw new Error("Error al consultar estudiantes");
+            }
+
+            const estudiantes = await respuesta.json();
+
+            tabla.innerHTML = "";
+
+            if (estudiantes.length === 0) {
+                const fila = document.createElement("tr");
+                const celda = document.createElement("td");
+
+                celda.colSpan = 7;
+                celda.textContent = "No hay estudiantes registrados.";
+
+                fila.appendChild(celda);
+                tabla.appendChild(fila);
+
+            } else {
+
+                estudiantes.forEach(estudiante => {
+
+                    const fila = document.createElement("tr");
+
+                    [
+                        estudiante.id,
+                        estudiante.documento,
+                        estudiante.nombre,
+                        estudiante.apellido,
+                        estudiante.correo,
+                        estudiante.telefono
+                    ].forEach(valor => {
+
+                        const celda = document.createElement("td");
+                        celda.textContent = valor ?? "";
+                        fila.appendChild(celda);
+
+                    });
+
+                    const acciones = document.createElement("td");
+
+                    const botonEditar = document.createElement("button");
+                    botonEditar.textContent = "Editar";
+                    botonEditar.className = "editar";
+                    botonEditar.onclick = () => editarEstudiante(estudiante);
+
+                    const botonEliminar = document.createElement("button");
+                    botonEliminar.textContent = "Eliminar";
+                    botonEliminar.className = "eliminar";
+                    botonEliminar.onclick = () => eliminarEstudiante(estudiante.id);
+
+                    acciones.appendChild(botonEditar);
+                    acciones.appendChild(botonEliminar);
+
+                    fila.appendChild(acciones);
+                    tabla.appendChild(fila);
+
+                });
+            }
+
+            mensaje.style.color = "green";
+            mensaje.textContent = "Estudiantes consultados correctamente.";
+
+        } catch (error) {
+
+            mensaje.style.color = "red";
+            mensaje.textContent = error.message;
+
+        }
+    }
+
+    // Actualizar estudiante mediante PUT
+    async function editarEstudiante(estudiante) {
+
+        const nombre = prompt("Nuevo nombre:", estudiante.nombre);
+        if (nombre === null) return;
+
+        const apellido = prompt("Nuevo apellido:", estudiante.apellido);
+        if (apellido === null) return;
+
+        const correo = prompt("Nuevo correo:", estudiante.correo);
+        if (correo === null) return;
+
+        const documento = prompt("Documento:", estudiante.documento);
+        if (documento === null) return;
+
+        const telefono = prompt("Teléfono:", estudiante.telefono);
+        if (telefono === null) return;
+
+        const datos = {
+            documento,
+            nombre,
+            apellido,
+            correo,
+            telefono
+        };
+
+        try {
+
+            const respuesta = await fetch(`${API}/${estudiante.id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(datos)
+            });
+
+            if (!respuesta.ok) {
+                throw new Error("No se pudo actualizar el estudiante.");
+            }
+
+            alert("Estudiante actualizado correctamente.");
+            cargarEstudiantes();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    // Eliminar estudiante mediante DELETE
+    async function eliminarEstudiante(id) {
+
+        if (!confirm("¿Deseas eliminar este estudiante?")) {
+            return;
+        }
+
+        try {
+
+            const respuesta = await fetch(`${API}/${id}`, {
+                method: "DELETE"
+            });
+
+            if (!respuesta.ok) {
+                throw new Error("No se pudo eliminar el estudiante.");
+            }
+
+            alert("Estudiante eliminado correctamente.");
+            cargarEstudiantes();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    // Cargar datos al abrir la página
+    cargarEstudiantes();
+
+</script>
 
 </body>
 </html>
